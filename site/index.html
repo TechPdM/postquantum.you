@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>postquantum.you: are you ready for a post-quantum world?</title>
+  <meta name="description" content="A short, friendly guide to post-quantum encryption: what it means, where the problem lives, and a five-step checklist anyone can follow.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preload" href="/fonts/righteous-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="hero">
+    <svg class="stripes" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <path class="s1" d="M200 150 A150 150 0 0 1 50 0" fill="none" pathLength="1"/>
+      <path class="s2" d="M200 128 A128 128 0 0 1 72 0" fill="none" pathLength="1"/>
+      <path class="s3" d="M200 106 A106 106 0 0 1 94 0" fill="none" pathLength="1"/>
+    </svg>
+    <div class="wrap">
+      <h1 class="wordmark">postquantum<wbr>.<span>you</span></h1>
+      <p class="tagline">Are you ready for a post-quantum world?</p>
+      <p class="lead">A short, friendly guide to getting up to speed. Five minutes, no jargon.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="meaning">
+      <div class="wrap">
+        <h2>What does post-quantum mean?</h2>
+        <p>Almost everything you do online is protected by encryption: the scrambling that keeps your messages, passwords and payments private. Most of it relies on maths problems that are too hard for today's computers to solve.</p>
+        <p>That is changing. Quantum computers, a new kind of machine still being built, are expected to solve those problems. Advances in AI have also uncovered weaknesses in the maths behind some of today's encryption. That is not an immediate threat to you, but it has made the move more urgent.</p>
+        <p>“Post-quantum” is the name for the fix: newer encryption built on different maths, which quantum computers are not expected to solve. The name comes from quantum computers, but these days it simply means the next generation of encryption. The weaknesses found so far do not affect it.</p>
+        <p>This matters, and it is manageable. The switch is already under way, security agencies are asking organisations to speed up, and most of it will not need you to become an expert. For the latest, see the <a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography" rel="noopener noreferrer">UK's National Cyber Security Centre</a>.</p>
+      </div>
+    </section>
+
+    <section id="where">
+      <div class="wrap">
+        <h2>Where the problem lives</h2>
+        <p>Not everything needs your attention. Here is how it sorts.</p>
+        <div class="piles">
+          <div class="pile">
+            <h3>What to be concerned about</h3>
+            <ul>
+              <li>Anything that has to stay private for years, such as medical, legal or financial records. Information sent today can be copied now and unlocked later.</li>
+              <li>Devices and apps that have stopped receiving updates. They are unlikely to ever get the new protection.</li>
+            </ul>
+          </div>
+          <div class="pile">
+            <h3>What you fix yourself</h3>
+            <ul>
+              <li>Keeping updates switched on, on everything you use.</li>
+              <li>Replacing the things that are too old to update.</li>
+              <li>Anything you have built or set up yourself, such as a website, an app or a server.</li>
+            </ul>
+          </div>
+          <div class="pile">
+            <h3>What gets fixed for you</h3>
+            <ul>
+              <li>Your phone, computer and browser. The companies that make them have started adding post-quantum protection through ordinary updates.</li>
+              <li>The big services you log into, such as email, banking and messaging. Only they can upgrade their side, and some will be slower than others, which is why they are also in the last pile.</li>
+            </ul>
+          </div>
+          <div class="pile">
+            <h3>What to keep an eye on</h3>
+            <ul>
+              <li>The services you rely on most, and when each plans to make the move.</li>
+              <li>Your workplace, and who there is responsible for it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <div class="wrap">
+        <h2>Your checklist</h2>
+        <ol class="checklist">
+          <li><strong>Switch on automatic updates everywhere.</strong> Your phone, your computer, your browser and your apps. Much of your side of the fix arrives this way.</li>
+          <li><strong>Replace anything that no longer gets updates.</strong> An old phone, laptop or app that has stopped receiving updates will not get the new protection.</li>
+          <li><strong>List the services that matter most to you.</strong> Email, banking, your password manager, your work accounts, wherever your files or code live. Put a star next to anything that has to stay private for years.</li>
+          <li><strong>Ask each one when they’re moving to post-quantum encryption.</strong> Look for it on their security or news page, or ask their support. Write down what they say.</li>
+          <li><strong>Set a reminder to check again in six months.</strong> This is changing quickly, and answers that are vague today will get firmer.</li>
+        </ol>
+        <h3>If this is you</h3>
+        <ul class="if-you">
+          <li><strong>You work somewhere with an IT or security team:</strong> ask them what the plan is. That one question is your whole job here.</li>
+          <li><strong>You build or run software, a website or a server:</strong> you are on someone else's list. Start with the <a href="/ssh/">SSH check</a>.</li>
+        </ul>
+        <p class="limit"><strong>One honest limit.</strong> Nothing on this list protects information that was sent in the past and may already have been recorded.</p>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="wrap">
+        <h2>Tools</h2>
+        <div class="tool">
+          <h3>The SSH check</h3>
+          <p>If you use SSH to reach servers or to push code, one command shows whether your connection is already using post-quantum protection, and what to fix if it is not.</p>
+          <a class="button" href="/ssh/">Run the SSH check</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <h2>Who made this</h2>
+        <p>postquantum.you is an independent guide. It is made by the person behind <a href="https://thisliquidspace.com" rel="noopener noreferrer">thisliquidspace.com</a>, and the tool on this site is built and run by a friend. It is not official advice; it is a friendly way in to the official advice, which is linked below.</p>
+        <h3>Where this comes from</h3>
+        <ul class="sources">
+          <li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener noreferrer">NCSC: timelines for moving to post-quantum</a></li>
+          <li><a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography" rel="noopener noreferrer">NCSC: urgent action on the move to post-quantum, December 2026</a></li>
+          <li><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener noreferrer">NIST: statement on recent research, December 2026</a></li>
+          <li><a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noopener noreferrer">Anthropic and OpenAI: joint statement, December 2026</a></li>
+          <li><a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography" rel="noopener noreferrer">NIST: what is post-quantum?</a></li>
+        </ul>
+        <p>Last checked <time datetime="2026-12-12">12 December 2026</time>. This page uses no trackers, no cookies and no third-party requests.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

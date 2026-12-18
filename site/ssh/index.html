@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSH check | postquantum.you</title>
+  <meta name="description" content="Check whether your SSH setup is ready for a post-quantum world. One command, no sign-up, and a plain account of what the server can see.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preload" href="/fonts/righteous-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/copy.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <svg class="stripes" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <path class="s1" d="M200 150 A150 150 0 0 1 50 0" fill="none" pathLength="1"/>
+      <path class="s2" d="M200 128 A128 128 0 0 1 72 0" fill="none" pathLength="1"/>
+      <path class="s3" d="M200 106 A106 106 0 0 1 94 0" fill="none" pathLength="1"/>
+    </svg>
+    <div class="wrap">
+      <p class="wordmark"><a href="/">postquantum<wbr>.<span>you</span></a></p>
+      <h1 class="tagline">Check your SSH setup</h1>
+    </div>
+  </header>
+
+  <main>
+    <section id="run" aria-label="Run the check">
+      <div class="wrap">
+        <p class="lead">One command shows whether your connection is ready for a post-quantum world.</p>
+        <div class="cmd">
+          <code id="cmd-basic">ssh ssh.postquantum.you</code>
+          <button class="copy" type="button" data-copy="cmd-basic" hidden>Copy</button>
+        </div>
+        <p class="hint">Nothing to install, nothing to sign up for. <a href="#safety">Is it safe to connect?</a></p>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <h2>Why this matters</h2>
+        <p>Quantum computers are expected to break the maths behind most SSH keys in use today, and the key exchange that encrypts each session. Advances in AI have made the move to newer encryption more urgent. Sessions recorded now could be decrypted later. Finding out where you stand takes about a minute. New to all this? <a href="/">Start with the guide</a>.</p>
+      </div>
+    </section>
+
+    <section id="check">
+      <div class="wrap">
+        <h2>How to check</h2>
+        <ol class="steps">
+          <li>Open a terminal at least 48 columns wide.</li>
+          <li>Run <code>ssh ssh.postquantum.you</code></li>
+          <li>The first time, SSH shows the server's fingerprint and asks whether to continue. Compare it with the one under <a href="#verify">Verify the server</a>, then type <code>yes</code>.</li>
+          <li>Read your report. Press <code>q</code> to quit.</li>
+        </ol>
+        <h3>If it doesn't work</h3>
+        <p><code>Permission denied (publickey)</code> usually means your computer offered no SSH key. Make one with <code>ssh-keygen -t ed25519</code> and try again. If you used the careful command further down, check that the key path in it is right.</p>
+      </div>
+    </section>
+
+    <section id="report">
+      <div class="wrap">
+        <h2>What you'll see</h2>
+        <p>The report checks three things and gives each a label: <strong>PQ</strong> (post-quantum), <strong>HYBRID</strong> (post-quantum mixed with today's methods, so it holds if either half does) or <strong>CLASSICAL</strong> (a future quantum computer could break it).</p>
+        <a class="shot" href="/img/report.png">
+          <img src="/img/report.png" alt="An example report with three panels. Session key exchange is labelled HYBRID, your key is labelled CLASSICAL, and the server host key is labelled CLASSICAL. Below them are a plain-language summary and a checklist of what to fix next." width="1500" height="904" loading="lazy">
+        </a>
+        <dl class="facts">
+          <dt>Session key exchange</dt>
+          <dd>What keeps this session private. Recent SSH clients already score HYBRID here. If yours says CLASSICAL, updating your SSH client is the fix, and it is the one that matters most today.</dd>
+          <dt>Your key</dt>
+          <dd>What proves it's you. Expect CLASSICAL. Nearly every SSH key in use today is, and most SSH software can't create post-quantum keys yet, so this is not something you have done wrong.</dd>
+          <dt>Server host key</dt>
+          <dd>What proves the server is the real one. This server offers a post-quantum host key, but most clients can't use it yet and fall back to a CLASSICAL one.</dd>
+        </dl>
+        <p>Underneath is a short list of what to fix next. Press <code>d</code> for more detail.</p>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="wrap">
+        <h2>Is it safe to connect?</h2>
+        <p>For a standard SSH setup, yes, and you don't have to take our word for most of it. Here is what is certain, what the server can see, and the one part that rests on trust.</p>
+
+        <h3>True whoever runs the server</h3>
+        <ul>
+          <li>Your private key never leaves your computer. The server only ever sees public keys, which are designed to be shared.</li>
+          <li>To prove a key is yours, your computer signs a value unique to this one connection. That signature cannot be reused to log in anywhere else.</li>
+          <li>Unless you have switched on forwarding, which is off by default, the server cannot run anything on your computer or use your keys. All it can do is send text to your terminal window.</li>
+        </ul>
+
+        <h3>What the server can see</h3>
+        <ul>
+          <li>Your IP address.</li>
+          <li>The username you connect with. This is your computer's login name unless you choose another.</li>
+          <li>Your SSH client version.</li>
+          <li>Each public key your computer offers.</li>
+          <li>Anything you type while connected, along with your terminal type, window size and usually your language setting.</li>
+        </ul>
+        <p>Public keys can be matched to accounts on sites like GitHub, so in principle a server could work out who you are.</p>
+
+        <h3>Our promise</h3>
+        <p>The server logs nothing. We cannot prove that from the outside, so this part rests on trust; everything in the first list does not.</p>
+
+        <h3>If you want to be extra careful</h3>
+        <div class="cmd long">
+          <code id="cmd-careful">ssh -o ForwardAgent=no -o IdentitiesOnly=yes -i ~/.ssh/id_ed25519 check@ssh.postquantum.you</code>
+          <button class="copy" type="button" data-copy="cmd-careful" hidden>Copy</button>
+        </div>
+        <p>This connects as <code>check</code> instead of your login name, offers only the key you name, and makes sure agent forwarding is off. Swap in the path to your own key if it lives somewhere else: <code>ls ~/.ssh/*.pub</code> lists the key files you have. Keys kept in a password manager or on a hardware key have no file, so this command will not work for them; <code>ssh-add -L</code> shows those.</p>
+        <p class="callout"><strong>One rule worth keeping.</strong> Never connect with agent forwarding switched on (<code>ssh -A</code>, or <code>ForwardAgent yes</code> in your SSH config), to this or any server you don't control. It lets the server use your keys while you are connected. The same goes for X11 forwarding (<code>ssh -X</code>).</p>
+      </div>
+    </section>
+
+    <section id="verify">
+      <div class="wrap">
+        <h2>Verify the server</h2>
+        <dl class="facts">
+          <dt>ED25519 host key</dt>
+          <dd><code>SHA256:KtZ8xBwJkYRliS9bNS7f19VAsS6bsUK8QYFmMDHAlwY</code></dd>
+        </dl>
+        <p>If the fingerprint SSH shows you is different from the one above, answer <code>no</code> and don't connect.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>The SSH check is built and run by a friend of the person behind <a href="https://thisliquidspace.com" rel="noopener noreferrer">thisliquidspace.com</a>. <a href="/">Read the guide</a>.</p>
+      <p>This page uses no trackers, no cookies and no third-party requests.</p>
+    </div>
+  </footer>
+
+  <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
+</body>
+</html>
