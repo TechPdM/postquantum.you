@@ -305,10 +305,6 @@ section:target h2 { scroll-margin-top: 1rem; }
   border-top: 0.75rem solid var(--mustard);
 }
 
-[data-todo] {
-  border-bottom: 2px dashed var(--orange);
-}
-
 /* ---------- Guide ---------- */
 
 .piles {
