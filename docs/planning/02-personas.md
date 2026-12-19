@@ -1,8 +1,8 @@
 # postquantum.you: personas
 
 Date: 18 December 2026 (revised the same day after Mark's feedback)
-Status: agreed in principle with Mark, 18 December 2026
-Related: [01-project-brief.md](01-project-brief.md), [03-information-architecture.md](03-information-architecture.md)
+Status: agreed in principle with Mark, 18 December 2026 (threat wording revised 19 December 2026 to match [05-threat-profile.md](05-threat-profile.md))
+Related: [01-project-brief.md](01-project-brief.md), [03-information-architecture.md](03-information-architecture.md), [05-threat-profile.md](05-threat-profile.md)
 
 ## How this is structured
 
@@ -67,7 +67,7 @@ Bundles sub-personas 1 to 9: PMs, project, programme and delivery managers, scru
 |---|---|
 | **Job in this** | Turn it into something plannable: a question to the right person, a roadmap or backlog item, a risk with an owner, supplier questions, test criteria. |
 | **AI use** | Daily, mainly for writing, summarising and research. |
-| **Knows** | Encryption matters. Something happened in the news. The NCSC publishes guidance. |
+| **Knows** | Encryption matters. Something happened in the news about AI and encryption. Official bodies publish guidance. |
 | **Doesn't know** | Which parts of the product or systems are affected, whose job each part is, what the deadlines really mean, what to ask, what "done" looks like. |
 | **Worries** | Being blindsided by a customer questionnaire, an audit or a supplier. Spending time on the wrong thing, or on nothing. |
 | **Needs from the site** | The four buckets from a work point of view; the questions to ask engineers, suppliers and security teams, with what a good answer sounds like; the published milestones in plain words; wording for a risk log and for replying upward. |
@@ -153,5 +153,5 @@ The home page is deliberately gentle and assumes no knowledge, so it also works 
 |---|---|---|---|
 | **What deserves your attention** | Customer data that must stay private for years; suppliers with no plan; systems that can't be updated | User data in an app you own; encryption code the AI wrote; old dependencies | Long-lived sensitive data; critical suppliers; contracts that run for years |
 | **What others will fix** | Browsers, OS, cloud platforms, big SaaS suppliers | Hosting platform HTTPS, managed databases and auth providers | Most everyday technology, through updates from suppliers |
-| **What to keep an eye on** | Supplier roadmaps, customer questionnaires, NCSC milestones | Platform changelogs, dependency warnings | Whether your team has an owner and a plan; regulator and customer expectations |
+| **What to keep an eye on** | Supplier roadmaps, customer questionnaires, official milestones (being brought forward) | Platform changelogs, dependency warnings, browser and certificate changes due in 2027 | Whether your team has an owner and a plan; regulator and customer expectations; official deadlines moving earlier |
 | **What you can do now** | Ask engineering and suppliers the right questions; add a backlog or risk item; set test criteria | Update dependencies; ask your AI to review crypto choices; run the SSH check | Name an owner; ask five questions; agree a proportionate response; prepare a line for customers and the board |

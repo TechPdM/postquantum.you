@@ -1,8 +1,8 @@
 # postquantum.you: project brief
 
 Date: 18 December 2026
-Status: agreed in principle with Mark, 18 December 2026
-Related: [02-personas.md](02-personas.md), [03-information-architecture.md](03-information-architecture.md)
+Status: agreed in principle with Mark, 18 December 2026 (threat wording revised 19 December 2026 to match [05-threat-profile.md](05-threat-profile.md))
+Related: [02-personas.md](02-personas.md), [03-information-architecture.md](03-information-architecture.md), [05-threat-profile.md](05-threat-profile.md)
 
 ## 1. In one sentence
 
@@ -12,9 +12,17 @@ postquantum.you is the calm, plain-English guide that helps people who work in t
 
 ### The moment
 
-December 2026 has been a noisy month. Security agencies (the UK's NCSC, and NIST in the US) have told organisations to speed up the move to post-quantum encryption, and research using AI has found weaknesses in the maths behind some of today's encryption. Add the steady drumbeat of quantum-computing headlines and the result is a lot of alarming, complex material arriving at once.
+December 2026 has been a noisy month. AI researchers found a weakness in some of the encryption in use today, and security agencies in the UK and US told organisations to speed up the move to post-quantum encryption. Add the steady drumbeat of quantum-computing headlines and the result is a lot of alarming, complex material arriving at once.
 
-The current site already states the claim limits for this news, and this brief keeps them: advances in AI and in quantum computing have both made the move more urgent; the post-quantum standards are not affected; nothing says AI is "the bigger threat" or that encryption in everyday use has been broken.
+### The threat, in plain words
+
+AI and quantum computing are not two equal forces attacking the same thing. The detail and sources are in [05-threat-profile.md](05-threat-profile.md); the site keeps to this summary:
+
+- **AI means sooner.** AI research found a weakness in some of today's encryption. It isn't a threat to the public right now, but it is why deadlines are being brought forward.
+- **Quantum means anyway.** Quantum computers powerful enough don't exist yet, but when they do they will break the encryption most of the internet uses today. Anything recorded now could be read then.
+- **One fix covers both.** The new post-quantum encryption is built to stand up to both, and nothing so far has broken it.
+
+Claim limits the site keeps: nothing says encryption in everyday use has been broken, and nothing calls AI "the bigger threat". AI made the switch more urgent; quantum makes it unavoidable.
 
 ### The problem
 
@@ -73,7 +81,7 @@ What a reader should be able to say after a visit (about five minutes for the co
 
 | Outcome | The reader can say... |
 |---|---|
-| Understanding | "Post-quantum means newer encryption that's built to resist future quantum computers. AI and quantum progress have made the switch more urgent, but it's not an emergency in my pocket today." |
+| Understanding | "Post-quantum means newer encryption that's built to resist future quantum computers. AI research means the switch is coming sooner; quantum computers mean it has to happen anyway. It's not an emergency in my pocket today." |
 | Sorting | "Here's what I should worry about, what others will fix, what I should keep an eye on, and what I can do myself." |
 | Relevance to role | "Here's what this means for the product / project / app I'm responsible for." |
 | Action | "I've switched on updates, listed what matters, and I know which questions to ask whom." |
@@ -124,7 +132,7 @@ The site's no-tracking position rules out page analytics. Suggested ways to judg
 - Static site on Netlify; strict content security policy; no third-party requests; WCAG AA. (Unchanged from the existing specs.)
 - Existing URLs keep working, especially `/ssh/`, which people may have bookmarked or shared.
 - **Location-neutral.** Readers may come from anywhere; the key markets are the UK, the EU and the US (Mark, 18 December 2026). Core content names no single country's agency as *the* authority; region-specific guidance and dates are grouped by market where they appear.
-- Claims about the December 2026 news stay within the limits already set in `docs/superpowers/specs/2026-12-12-guide-first-site-design.md`.
+- Claims about the December 2026 news stay within the limits in section 2 and [05-threat-profile.md](05-threat-profile.md), which supersede those in `docs/superpowers/specs/2026-12-12-guide-first-site-design.md`.
 - Mark re-reads the content monthly and updates the visible "last checked" date. More pages means more to re-read, which argues for keeping the page count small.
 
 ## 9. Gaps between the current site and the intended audience
@@ -138,7 +146,7 @@ The current guide is good and accurate, but it is written for "you, a person wit
 | 3 | Builders are sent straight to the SSH check. | A vibe coder may never use SSH. The jump from the plain guide to a terminal command is steep. | A vibe-coder page: what your hosting platform and AI tools handle, what to check, and prompts to give your AI assistant. |
 | 4 | Nothing on AI coding tools choosing encryption for you. | The audience uses AI daily, and AI-written code may pick old libraries or settings. | Explain this plainly and give example prompts to ask the assistant to check. |
 | 5 | No "what do I tell my boss or customer?" | The audience is often asked this question first. | A short, honest holding answer they can adapt. |
-| 6 | Timelines are a link only. | Planners think in dates. The "keep an eye on" pile is hard to act on without a sense of when. | A plain summary of the published NCSC milestones, dated and linked, kept on one page so it's easy to update. |
+| 6 | Timelines are a link only. | Planners think in dates. The "keep an eye on" pile is hard to act on without a sense of when. | A plain summary of the published milestones, dated and linked, kept on one page so it's easy to update. Lead with the changes big platforms make in 2027, which arrive years before the official deadlines. |
 | 7 | No glossary. | Readers will meet terms like "harvest now, decrypt later", "hybrid", "ML-KEM" in supplier replies. | A short glossary, linked from where terms first appear. |
 | 8 | The four piles are slightly different from the framing Mark describes. | Mark's framing: what to worry about, what others will solve, what to watch, proactive steps. The site's "what you fix yourself" mixes the watch-locally and act piles. | Rename to Mark's framing; "What deserves your attention" agreed 18 December 2026 (see IA plan). |
 | 9 | The 12 December spec lists "no per-role plans or tailored checklists" as a non-goal. | That non-goal directly conflicts with the new audience focus. | Dropped: Mark asked for a route per umbrella persona (18 December 2026). |
@@ -149,6 +157,7 @@ The current guide is good and accurate, but it is written for "you, a person wit
 
 - **Going stale.** The subject moves fast. Mitigation: dated "last checked" stamps, time-sensitive facts kept in one place, monthly review.
 - **Overclaiming.** A friendly tone can slide into false reassurance. Mitigation: keep the claim limits, source every fact, keep the "honest limit" line.
+- **Getting the threat wrong in either direction.** Official dates are being brought forward, and the details of the AI finding aren't public. Mitigation: keep threat claims to the summary in section 2, and re-check [05-threat-profile.md](05-threat-profile.md) at each monthly review.
 - **Scope creep into a developer site.** The notes in `docs/` are rich and tempting. Mitigation: the "not for" audience above, and the one-job-per-page principle.
 - **More pages, more upkeep.** Mitigation: a small page set (see IA plan), phased.
 

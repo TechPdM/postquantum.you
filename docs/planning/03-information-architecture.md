@@ -1,8 +1,8 @@
 # postquantum.you: information architecture plan
 
 Date: 18 December 2026 (revised the same day for the three umbrella personas)
-Status: agreed in principle with Mark, 18 December 2026
-Related: [01-project-brief.md](01-project-brief.md), [02-personas.md](02-personas.md)
+Status: agreed in principle with Mark, 18 December 2026 (threat wording revised 19 December 2026 to match [05-threat-profile.md](05-threat-profile.md))
+Related: [01-project-brief.md](01-project-brief.md), [02-personas.md](02-personas.md), [05-threat-profile.md](05-threat-profile.md)
 
 ## 1. Starting point
 
@@ -44,7 +44,7 @@ Aligning the current pile names with Mark's framing, written to the reader:
 
 ```
 /                         Home: the gentle guide. Assumes nothing, four buckets, personal checklist, "choose your role"
-├── /what-is-it/          Post-quantum in plain words: the why, the AI and quantum news, "harvest now, decrypt later"
+├── /what-is-it/          Post-quantum in plain words: why now (AI means sooner, quantum means anyway), "harvest now, decrypt later"
 ├── /for/
 │   ├── /for/managers/    The Manager: PMs, project and delivery managers, team and QA leads
 │   ├── /for/builders/    The Builder: vibe coders, no-code makers, people building with AI
@@ -64,7 +64,7 @@ Aligning the current pile names with Mark's framing, written to the reader:
 **Audience:** everyone, consumers included. Uses only the home page vocabulary already agreed in the 12 December spec.
 
 1. **Header.** Name, tagline "Are you ready for a post-quantum world?", one line of reassurance.
-2. **What's actually happening.** Three short paragraphs: what post-quantum means, why AI and quantum progress made it urgent, what the fix is. Link to `/what-is-it/`.
+2. **What's actually happening.** Three short paragraphs: what post-quantum means; why now (AI research found a weakness in some of today's encryption, so the switch is coming sooner, and quantum computers will eventually break it all, so it has to happen anyway); and that one fix covers both. Link to `/what-is-it/`.
 3. **The four buckets,** from a personal point of view (your devices, your accounts), much as today. Kept general so it works for consumers.
 4. **Your checklist.** The current five items.
 5. **Choose your role.** Three short "I am..." statements plus a fourth line (final copy in [04-homepage-signposting.md](04-homepage-signposting.md)):
@@ -127,12 +127,12 @@ All three share one template so they feel like a set:
 ### `/what-is-it/` Post-quantum in plain words
 
 **Job:** confidence in understanding, for readers who want more than the home page.
-**Content:** what encryption does for you; why quantum computers matter to it; what the AI research found and what it didn't (within the claim limits in the 12 December spec); what "post-quantum" and "hybrid" mean; "harvest now, decrypt later"; what the official bodies say, linked.
+**Content:** what encryption does for you; the two pressures, in plain words: AI research found a weakness in some of today's encryption (sooner), and quantum computers will eventually break the rest (anyway); that the new post-quantum encryption stands up to both, and what the AI research didn't find; what "post-quantum" and "hybrid" mean; "harvest now, decrypt later"; what the official bodies say, linked. Stays within the claim limits in the brief. The detail behind it lives in [05-threat-profile.md](05-threat-profile.md), not on the page.
 
 ### `/timeline/` What happens when
 
 **Job:** give planners and execs dates without scaring them.
-**Content:** published milestones grouped by market (UK, EU, US), in plain words, each with a source link and a last-checked date. Which bodies to cite per market is a follow-up in the brief. The only page that names dates, so it's the one to re-check monthly.
+**Content:** leads with the changes big platforms make in 2027, then published milestones grouped by market (UK, EU, US), in plain words, each with a source link and a last-checked date. Says plainly that official deadlines are being brought forward. Which bodies to cite per market is a follow-up in the brief. The only page that names dates, so it's the one to re-check monthly.
 
 ### `/glossary/`
 
